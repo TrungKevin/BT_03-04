@@ -1,9 +1,9 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const Inventory = require('../schemas/inventories');
 const Product = require('../schemas/products');
 
-// 1. Lấy toàn bộ kho hàng
+// 1. Lß║Ñy to├án bß╗Ö kho h├áng
 router.get('/', async (req, res) => {
   try {
     const inventories = await Inventory.find({});
@@ -13,7 +13,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// 2. Lấy chi tiết kho hàng theo ID và ghép thông tin sản phẩm
+// 2. Lß║Ñy chi tiß║┐t kho h├áng theo ID v├á gh├⌐p th├┤ng tin sß║ún phß║⌐m
 router.get('/:id', async (req, res) => {
   try {
     const inventory = await Inventory.findById(req.params.id).populate('product');
@@ -24,7 +24,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// 3. Tăng số lượng tồn kho
+// 3. T─âng sß╗æ l╞░ß╗úng tß╗ôn kho
 router.post('/add_stock', async (req, res) => {
   const { product, quantity } = req.body;
   if (!product || typeof quantity !== 'number' || quantity <= 0) {
@@ -43,7 +43,7 @@ router.post('/add_stock', async (req, res) => {
   }
 });
 
-// 4. Giảm số lượng tồn kho / Xuất kho
+// 4. Giß║úm sß╗æ l╞░ß╗úng tß╗ôn kho / Xuß║Ñt kho
 router.post('/remove_stock', async (req, res) => {
   const { product, quantity } = req.body;
   if (!product || typeof quantity !== 'number' || quantity <= 0) {
@@ -63,7 +63,7 @@ router.post('/remove_stock', async (req, res) => {
   }
 });
 
-// 5. Người dùng Đặt hàng (reservation)
+// 5. Ng╞░ß╗¥i d├╣ng ─Éß║╖t h├áng (reservation)
 router.post('/reservation', async (req, res) => {
   const { product, quantity } = req.body;
   if (!product || typeof quantity !== 'number' || quantity <= 0) {
@@ -84,7 +84,7 @@ router.post('/reservation', async (req, res) => {
   }
 });
 
-// 6. Hoàn tất bán hàng (sold)
+// 6. Ho├án tß║Ñt b├ín h├áng (sold)
 router.post('/sold', async (req, res) => {
   const { product, quantity } = req.body;
   if (!product || typeof quantity !== 'number' || quantity <= 0) {

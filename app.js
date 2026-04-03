@@ -6,7 +6,6 @@ var logger = require('morgan');
 let mongoose = require('mongoose')
 require('dotenv').config();
 
-
 var app = express();
 
 // view engine setup
@@ -43,6 +42,7 @@ app.use('/api/v1/inventories', require('./routes/inventories'))
 app.use('/api/v1/categories', require('./routes/categories'))
 app.use('/api/v1/carts', require('./routes/carts'))
 app.use('/api/v1/upload', require('./routes/upload'))
+app.use('/api/v1/messages', require('./routes/messages'))
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
