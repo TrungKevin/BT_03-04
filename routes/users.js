@@ -1,10 +1,13 @@
 var express = require("express");
 var router = express.Router();
 let { checkLogin, CheckPermission } = require('../utils/authHandler')
-let { userCreateValidator
-    , userUpdateValidator
-    , handleResultValidator } = require('../utils/validatorHandler')
+let {
+  userCreateValidator,
+  userUpdateValidator,
+  handleResultValidator
+} = require('../utils/validatorHandler')
 let userController = require("../controllers/users");
+let userModel = require('../schemas/users');
 
 
 router.get("/", checkLogin, CheckPermission("ADMIN")
