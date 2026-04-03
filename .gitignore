@@ -57,5 +57,8 @@ typings/
 # dotenv environment variables file
 .env
 
+# Uploaded files (runtime)
+uploads/
+
 # next.js build output
 .next

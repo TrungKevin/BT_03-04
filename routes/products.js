@@ -3,7 +3,7 @@ var router = express.Router();
 let slugify = require('slugify')
 let productSchema = require('../schemas/products')
 let Inventory = require('../schemas/inventories')
-//mongoose --- mongoDB
+let mongoose = require('mongoose')
 
 /* GET users listing. */
 ///api/v1/products
@@ -12,7 +12,7 @@ router.get('/', async function (req, res, next) {
   let maxPrice = req.query.maxPrice ? req.query.maxPrice : 1E4;
   let minPrice = req.query.minPrice ? req.query.minPrice : 0;
   //let categoryName = req.query.category ? req.query.category : '';
-  let data = await productSchema.find({}).populate({ path: 'category',select: 'name images' })
+  let data = await productSchema.find({}).populate({ path: 'category', select: 'name images' })
   let result = data.filter(function (e) {
     return (!e.isDeleted) &&
       e.title.toLowerCase().includes(titleQ.toLowerCase())
@@ -55,25 +55,38 @@ router.get('/:id', async function (req, res, next) {
   }
 });
 router.post('/', async function (req, res, next) {
+  let session = await mongoose.startSession();
+  session.startTransaction()
   try {
+    const slug = slugify(req.body.title, {
+      replacement: '-', lower: true, locale: 'vi',
+    });
     let newObj = new productSchema({
+      sku: req.body.sku || slug,
       title: req.body.title,
-      slug: slugify(req.body.title, {
-        replacement: '-', lower: true, locale: 'vi',
-      }),
+      slug: slug,
       price: req.body.price,
       description: req.body.description,
-      category: req.body.categoryId,
+      category: req.body.category || req.body.categoryId,
       images: req.body.images
     })
-    await newObj.save();
-    // Tạo Inventory mới cho sản phẩm vừa tạo
-    await Inventory.create({ product: newObj._id });
-    res.send(newObj);
+    await newObj.save({ session })
+    let newInventory = new Inventory({
+      product: newObj._id
+    })
+    await newInventory.save({ session })
+    await session.commitTransaction();
+    await session.endSession()
+    await newInventory.populate('product')
+    res.send(newInventory);
   } catch (error) {
+    await session.abortTransaction();
+    await session.endSession()
     res.status(404).send(error.message);
   }
 })
+
+
 router.put('/:id', async function (req, res, next) {
   try {
     // let result = await productSchema.findOne(
